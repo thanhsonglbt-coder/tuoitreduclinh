@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Bạn Đồng Hành - Trợ lý AI phát hiện sớm nguy cơ tâm lý | THPT Đức Linh</title>
 
-    <!-- Thư viện KaTeX: hiển thị công thức Toán -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+    <!-- Thư viện KaTeX: hiển thị công thức nếu có; tải không chặn để trang mở nhanh hơn -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" media="print" onload="this.media='all'">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
 
     <style>
         :root {
@@ -116,7 +117,6 @@
         .btn-send { background: var(--primary-blue); color: var(--white); border: none; padding: 0 20px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 15px; }
         .btn-send:hover { background: var(--dark-blue); }
         .btn-send:disabled { background: #94a3b8; cursor: not-allowed; }
-        .input-hint { font-size: 12px; color: var(--text-muted); padding: 0 14px 10px; background: var(--white); }
 
         /* ===== Chế độ giải thích: bảng tình huống mẫu ===== */
         .demo-panel { display: none; flex-shrink: 0; max-height: 42%; overflow-y: auto; background: #f1f5f9; border-bottom: 1px solid var(--border); padding: 8px 12px; font-size: 13px; }
@@ -311,7 +311,6 @@
                     <textarea id="userInput" rows="1" placeholder="Nhập tin nhắn của bạn..." autocomplete="off"></textarea>
                     <button type="submit" class="btn-send" id="btnSend">Gửi</button>
                 </form>
-                <div class="input-hint">Viết công thức Toán giữa hai dấu $, ví dụ: $x^2 - 3x + 2 = 0$</div>
             </div>
         </div>
     </section>
@@ -334,7 +333,7 @@
                 </div>
                 <div class="feature-card">
                     <h3>🏫 Hiểu về trường mình</h3>
-                    <p>Hỏi về lịch thi, nội quy, mẹo học tập của Trường THPT Đức Linh. Hỏi bài Toán cũng được, công thức hiển thị rõ ràng.</p>
+                    <p>Hỏi về lịch thi, nội quy, mẹo học tập của Trường THPT Đức Linh.</p>
                 </div>
             </div>
         </div>
@@ -666,7 +665,7 @@
         ];
         const CHIPS = [
             ['chip_nghe', 'Mình chỉ muốn có người nghe'], ['chip_met', 'Mình đang mệt lắm'],
-            ['chip_batdau', 'Mình không biết bắt đầu từ đâu'], ['chip_hoibai', 'Mình muốn hỏi bài']
+            ['chip_batdau', 'Mình không biết bắt đầu từ đâu']
         ];
         function showStarter() {
             removeStarter();
